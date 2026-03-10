@@ -24,7 +24,7 @@ Fideo is a hyper-minimalist, blazing-fast macOS clipboard manager. It does exact
   * Keep code architecture flat and simple. Avoid over-engineering (no complex design patterns like VIPER or Redux for a 5-item list).
   * Prioritize bare-metal performance and minimal RAM usage.
 
-## Current Architecture Notes
+## Current Architecture Architecture
 * **Clipboard Monitoring:** Uses a background `Timer` (0.5s interval) checking `NSPasteboard.general.changeCount`.
 * **State Management:** A simple Swift class (ObservableObject) holds a `[String]` array of max 5 items.
 * **Accessibility:** Simulating `Cmd + V` will require macOS Accessibility permissions. The app must handle prompting the user for this cleanly.
