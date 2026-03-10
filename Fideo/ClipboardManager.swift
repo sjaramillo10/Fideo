@@ -5,7 +5,7 @@ class ClipboardManager: ObservableObject {
     @Published var items: [String] = []
 
     private var lastChangeCount: Int = NSPasteboard.general.changeCount
-    private var timer: Timer?
+    private var timer: Timer? 
 
     init() {
         timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in

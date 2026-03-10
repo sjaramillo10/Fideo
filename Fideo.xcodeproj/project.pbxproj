@@ -8,11 +8,13 @@
 
 /* Begin PBXBuildFile section */
 		147866882F5F97B400FC632E /* AGENTS.md in Resources */ = {isa = PBXBuildFile; fileRef = 147866872F5F97B400FC632E /* AGENTS.md */; };
+		149FD8312F60D4F20063519D /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 149FD8302F60D4F20063519D /* README.md */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		147866552F5F8CDE00FC632E /* Fideo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = Fideo.app; path = /Users/seven/Documents/Dev/Learn/Mac/Fideo/build/Debug/Fideo.app; sourceTree = "<absolute>"; };
 		147866872F5F97B400FC632E /* AGENTS.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = AGENTS.md; sourceTree = "<group>"; };
+		149FD8252F60D1C30063519D /* Fideo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Fideo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		149FD8302F60D4F20063519D /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -39,6 +41,8 @@
 			children = (
 				147866572F5F8CDE00FC632E /* Fideo */,
 				147866872F5F97B400FC632E /* AGENTS.md */,
+				149FD8302F60D4F20063519D /* README.md */,
+				149FD8252F60D1C30063519D /* Fideo.app */,
 			);
 			sourceTree = "<group>";
 		};
@@ -64,7 +68,7 @@
 			packageProductDependencies = (
 			);
 			productName = Fideo;
-			productReference = 147866552F5F8CDE00FC632E /* Fideo.app */;
+			productReference = 149FD8252F60D1C30063519D /* Fideo.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -106,6 +110,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				149FD8312F60D4F20063519D /* README.md in Resources */,
 				147866882F5F97B400FC632E /* AGENTS.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

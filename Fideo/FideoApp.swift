@@ -49,9 +49,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let menu = NSMenu()
         menu.addItem(withTitle: "Fideo", action: nil, keyEquivalent: "")
         menu.addItem(.separator())
+        menu.addItem(withTitle: "Show Clipboard History", action: #selector(showPanel), keyEquivalent: "")
+        menu.addItem(.separator())
         menu.addItem(withTitle: "Hide Menu Bar Icon", action: #selector(hideMenuBarIcon), keyEquivalent: "")
         menu.addItem(withTitle: "Quit Fideo", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         statusItem?.menu = menu
+    }
+
+    @objc private func showPanel() {
+        togglePanel()
     }
 
     @objc private func hideMenuBarIcon() {
@@ -64,8 +70,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let flags: NSEvent.ModifierFlags = [.command, .shift]
 
         globalMonitor = NSEvent.addGlobalMonitorForEvents(matching: .keyDown) { [weak self] event in
-            guard event.modifierFlags.intersection([.command, .shift, .control, .option]) == flags else { return }
-            let ch = event.charactersIgnoringModifiers?.lowercased()
+            let ch = event.charactersIgnoringModifiers?.lowercased() ?? ""
+            let mods = event.modifierFlags.intersection([.command, .shift, .control, .option])
+            print("global keyDown: '\(ch)' mods=\(mods.rawValue) expected=\(flags.rawValue)")
+            guard mods == flags else { return }
             if ch == "v" { self?.togglePanel() }
         }
 
