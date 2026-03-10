@@ -11,10 +11,21 @@
 		149FD8312F60D4F20063519D /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 149FD8302F60D4F20063519D /* README.md */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		14AABB012F60E00000AABB01 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1478664D2F5F8CDE00FC632E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 147866542F5F8CDE00FC632E;
+			remoteInfo = Fideo;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		147866872F5F97B400FC632E /* AGENTS.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = AGENTS.md; sourceTree = "<group>"; };
 		149FD8252F60D1C30063519D /* Fideo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Fideo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		149FD8302F60D4F20063519D /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		14AABB102F60E00000AABB10 /* FideoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FideoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -23,10 +34,22 @@
 			path = Fideo;
 			sourceTree = "<group>";
 		};
+		14AABB202F60E00000AABB20 /* FideoTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FideoTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		147866522F5F8CDE00FC632E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		14AABB302F60E00000AABB30 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -40,9 +63,11 @@
 			isa = PBXGroup;
 			children = (
 				147866572F5F8CDE00FC632E /* Fideo */,
+				14AABB202F60E00000AABB20 /* FideoTests */,
 				147866872F5F97B400FC632E /* AGENTS.md */,
 				149FD8302F60D4F20063519D /* README.md */,
 				149FD8252F60D1C30063519D /* Fideo.app */,
+				14AABB102F60E00000AABB10 /* FideoTests.xctest */,
 			);
 			sourceTree = "<group>";
 		};
@@ -70,6 +95,28 @@
 			productName = Fideo;
 			productReference = 149FD8252F60D1C30063519D /* Fideo.app */;
 			productType = "com.apple.product-type.application";
+		};
+		14AABB402F60E00000AABB40 /* FideoTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 14AABB702F60E00000AABB70 /* Build configuration list for PBXNativeTarget "FideoTests" */;
+			buildPhases = (
+				14AABB412F60E00000AABB41 /* Sources */,
+				14AABB302F60E00000AABB30 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				14AABB022F60E00000AABB02 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				14AABB202F60E00000AABB20 /* FideoTests */,
+			);
+			name = FideoTests;
+			packageProductDependencies = (
+			);
+			productName = FideoTests;
+			productReference = 14AABB102F60E00000AABB10 /* FideoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -101,6 +148,7 @@
 			projectRoot = "";
 			targets = (
 				147866542F5F8CDE00FC632E /* Fideo */,
+				14AABB402F60E00000AABB40 /* FideoTests */,
 			);
 		};
 /* End PBXProject section */
@@ -125,7 +173,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		14AABB412F60E00000AABB41 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		14AABB022F60E00000AABB02 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 147866542F5F8CDE00FC632E /* Fideo */;
+			targetProxy = 14AABB012F60E00000AABB01 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		1478665E2F5F8CDF00FC632E /* Debug */ = {
@@ -306,6 +369,42 @@
 			};
 			name = Release;
 		};
+		14AABB612F60E00000AABB61 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.sjaramillo.FideoTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Fideo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Fideo";
+			};
+			name = Debug;
+		};
+		14AABB622F60E00000AABB62 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.sjaramillo.FideoTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Fideo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Fideo";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -323,6 +422,15 @@
 			buildConfigurations = (
 				147866612F5F8CDF00FC632E /* Debug */,
 				147866622F5F8CDF00FC632E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		14AABB702F60E00000AABB70 /* Build configuration list for PBXNativeTarget "FideoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				14AABB612F60E00000AABB61 /* Debug */,
+				14AABB622F60E00000AABB62 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

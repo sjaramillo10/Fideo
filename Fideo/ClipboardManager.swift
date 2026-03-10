@@ -7,7 +7,8 @@ class ClipboardManager: ObservableObject {
     private var lastChangeCount: Int = NSPasteboard.general.changeCount
     private var timer: Timer? 
 
-    init() {
+    init(startPolling: Bool = true) {
+        guard startPolling else { return }
         timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
             self?.poll()
         }
@@ -21,7 +22,7 @@ class ClipboardManager: ObservableObject {
         add(str)
     }
 
-    private func add(_ str: String) {
+    func add(_ str: String) {
         if let idx = items.firstIndex(of: str) {
             items.remove(at: idx)
         }

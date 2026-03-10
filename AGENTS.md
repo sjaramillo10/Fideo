@@ -1,4 +1,4 @@
-# AGENTS.md — AI Agent Instructions for Fideo
+sn't '# AGENTS.md — AI Agent Instructions for Fideo
 
 > This file is the single source of truth for AI coding agents working on this project.
 > Read it fully before making any changes.
@@ -54,6 +54,7 @@ Fideo/
 │                             - 0.5s Timer checks NSPasteboard.changeCount
 │                             - Maintains [String] array, max 5 items
 │                             - select(index:) puts item on pasteboard
+│                             - init(startPolling:) allows disabling timer for tests
 │
 ├── ClipboardPanel.swift    # FloatingPanel (NSPanel subclass) + SwiftUI views
 │                             - ClipboardListView: renders items, keyboard nav
@@ -63,6 +64,11 @@ Fideo/
 ├── ContentView.swift       # Default Xcode template (unused, can be removed)
 │
 └── Assets.xcassets/        # Asset catalog (accent color, app icon)
+
+FideoTests/
+└── ClipboardManagerTests.swift  # Unit tests for ClipboardManager
+                                   - Uses Swift Testing (@Test, #expect)
+                                   - 9 tests: add, dedup, cap, select, edge cases
 ```
 
 ### Key Flows
@@ -89,6 +95,7 @@ Fideo/
 - **Error handling:** Fail silently for clipboard operations (the pasteboard can be empty — that's fine). Log unexpected states with `print()` for now.
 - **Comments:** Explain *why*, not *what*. No boilerplate header comments.
 - **UI:** Keep the panel minimal — no animations, no custom themes, no preferences window unless explicitly requested.
+- **Testing:** Use Swift Testing framework (`import Testing`, `@Test`, `#expect`). Create managers with `ClipboardManager(startPolling: false)` to avoid timer side effects. Add tests for any new public logic. Run tests with `xcodebuild test -project Fideo.xcodeproj -scheme Fideo -destination 'platform=macOS'`.
 
 ---
 
@@ -122,3 +129,5 @@ Fideo/
 | Modify panel appearance | `ClipboardPanel.swift` → `FloatingPanel.init` and `ClipboardListView` |
 | Change polling interval | `ClipboardManager.swift` → `Timer.scheduledTimer(withTimeInterval:)` |
 | Add menu bar actions | `FideoApp.swift` → `setupMenuBar()` |
+| Run tests | `xcodebuild test -project Fideo.xcodeproj -scheme Fideo -destination 'platform=macOS'` |
+| Add new tests | `FideoTests/ClipboardManagerTests.swift` — use `@Test` and `#expect` |
